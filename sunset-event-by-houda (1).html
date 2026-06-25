@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunset Event by Houda — L'exclusivité à ciel ouvert</title>
+<meta name="description" content="Sunset Event by Houda installe pour vous des décors extérieurs prêts à vivre : dîners à la plage, anniversaires en forêt, pique-niques en jardin et célébrations intimes au Maroc. L'exclusivité à ciel ouvert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#FBF5F3;          /* fond principal, blanc rosé très dilué */
+    --blush-deep:#F4E9E5;     /* sections alternées */
+    --rose:#C99B92;           /* rose poudré */
+    --rose-soft:#E6CCC5;      /* rose très doux */
+    --beige:#EDE3D6;          /* beige chaud */
+    --sand:#C8B098;           /* sable */
+    --brown:#6E564B;          /* brun feutré, texte courant */
+    --ink:#48362C;            /* brun profond, titres */
+    --gold:#C2A878;           /* champagne, accents fins */
+    --gold-deep:#A6884F;      /* champagne plus marqué */
+    --leaf:#8FA08B;           /* sauge discrète (WhatsApp) */
+    --shadow:0 1px 2px rgba(75,57,47,.04), 0 14px 32px rgba(110,86,75,.10), 0 34px 60px rgba(110,86,75,.05);
+    --shadow-sm:0 1px 2px rgba(75,57,47,.05), 0 10px 24px rgba(110,86,75,.08);
+    --radius:26px;
+    --ease:cubic-bezier(.2,.6,.2,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Hanken Grotesk',sans-serif;
+    background:var(--blush);
+    color:var(--brown);
+    line-height:1.65;font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;color:var(--ink);font-weight:400;line-height:1.13;}
+  img{display:block;width:100%;height:100%;object-fit:cover;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  section{padding:118px 0;}
+  .center{text-align:center;}
+
+  /* grain texture, très léger */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* eyebrow + petit soleil */
+  .head{margin-bottom:8px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--gold-deep);font-weight:600;margin-bottom:20px;
+  }
+  .center .eyebrow{justify-content:center;}
+  .sun-mark{width:17px;height:17px;color:var(--gold-deep);flex:none;}
+  .section-title{font-size:clamp(2rem,4.2vw,3.05rem);margin-bottom:20px;letter-spacing:-.01em;}
+  .section-title em{font-style:italic;color:var(--rose);}
+  .section-intro{max-width:580px;font-size:1.06rem;color:var(--brown);}
+  .center .section-intro{margin-left:auto;margin-right:auto;}
+
+  /* divisuer soleil */
+  .sun-divider{display:flex;align-items:center;justify-content:center;gap:18px;max-width:260px;margin:0 auto;}
+  .sun-divider .line{height:1px;flex:1;}
+  .sun-divider .line.l{background:linear-gradient(to right,transparent,var(--gold));}
+  .sun-divider .line.r{background:linear-gradient(to left,transparent,var(--gold));}
+  .sun-divider svg{width:30px;height:30px;color:var(--gold);flex:none;}
+
+  /* boutons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:11px;
+    padding:15px 30px;border-radius:999px;font-weight:600;font-size:.96rem;
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease);
+    cursor:pointer;
+  }
+  .btn-primary{background:var(--rose);color:#fff;box-shadow:0 12px 26px rgba(201,155,146,.4);}
+  .btn-primary:hover{background:#BC857A;transform:translateY(-2px);box-shadow:0 18px 34px rgba(201,155,146,.45);}
+  .btn-ghost{border:1.5px solid var(--rose-soft);color:var(--ink);background:rgba(255,255,255,.55);}
+  .btn-ghost:hover{border-color:var(--rose);transform:translateY(-2px);background:#fff;}
+  .btn-gold{border:1.5px solid var(--gold);color:var(--ink);background:rgba(255,255,255,.5);}
+  .btn-gold:hover{border-color:var(--gold-deep);background:#fff;transform:translateY(-2px);}
+  .btn-pack{border:1.5px solid var(--rose-soft);color:var(--ink);background:rgba(255,255,255,.5);}
+  .btn-pack:hover{border-color:var(--rose);background:#fff;transform:translateY(-2px);}
+  .btn-pack:active{background:var(--brown);border-color:var(--brown);color:#fff;transform:translateY(0);}
+  .btn-wa{background:var(--leaf);color:#fff;box-shadow:0 12px 26px rgba(143,160,139,.4);}
+  .btn-wa:hover{background:#7C8F78;transform:translateY(-2px);box-shadow:0 18px 34px rgba(143,160,139,.45);}
+
+  /* zoom image au survol */
+  .zoom img{transition:transform 1.1s var(--ease);}
+  .zoom:hover img{transform:scale(1.06);}
+
+  /* arche — signature */
+  .arch{
+    border-radius:300px 300px var(--radius) var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+    background:linear-gradient(160deg,var(--rose-soft),var(--beige));
+  }
+
+  /* ---------- Navigation ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    background:rgba(251,245,243,.7);backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;
+    transition:background .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+  }
+  nav.scrolled{background:rgba(251,245,243,.94);box-shadow:0 6px 24px rgba(110,86,75,.08);border-bottom-color:rgba(194,168,120,.18);}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .logo{display:flex;flex-direction:column;line-height:1.05;}
+  .logo-name{font-family:'Fraunces',serif;font-size:1.32rem;color:var(--ink);letter-spacing:.005em;}
+  .logo-sig{font-family:'Fraunces',serif;font-style:italic;font-size:.7rem;color:var(--gold-deep);letter-spacing:.22em;margin-top:3px;}
+  .nav-links{display:flex;gap:30px;font-size:.92rem;font-weight:500;}
+  .nav-links a{color:var(--brown);position:relative;padding:4px 0;transition:color .2s;}
+  .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--gold);transition:right .3s var(--ease);}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a:hover::after{right:0;}
+  .nav-cta{background:var(--rose);color:#fff;padding:10px 22px;border-radius:999px;font-size:.9rem;font-weight:600;transition:background .2s, transform .2s, box-shadow .2s;box-shadow:0 8px 18px rgba(201,155,146,.32);}
+  .nav-cta:hover{background:#BC857A;transform:translateY(-1px);box-shadow:0 12px 22px rgba(201,155,146,.4);}
+  @media(max-width:880px){.nav-links{display:none;}}
+
+  /* ---------- Hero ---------- */
+  header{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:150px 0 96px;}
+  .hero-bg{position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(55% 50% at 88% 8%, rgba(229,201,194,.5), transparent 70%),
+      radial-gradient(48% 42% at 92% 60%, rgba(242,214,180,.45), transparent 72%),
+      radial-gradient(52% 42% at 2% 92%, rgba(237,227,214,.6), transparent 72%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:62px;align-items:center;}
+  .hero-text h1{font-size:clamp(2.7rem,5.4vw,4.4rem);margin-bottom:26px;letter-spacing:-.015em;}
+  .hero-text h1 em{font-style:italic;color:var(--rose);}
+  .hero-sub{font-size:1.13rem;max-width:520px;margin-bottom:38px;}
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;}
+  .hero-meta{margin-top:34px;display:flex;align-items:center;gap:14px;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);font-weight:600;}
+  .hero-meta .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);}
+  .hero-visual{position:relative;}
+  .hero-visual .arch{aspect-ratio:4/5;max-height:640px;}
+  .hero-frame{position:absolute;inset:-14px;border:1px solid rgba(194,168,120,.4);border-radius:312px 312px 38px 38px;pointer-events:none;}
+  .hero-badge{
+    position:absolute;left:-28px;bottom:48px;
+    background:rgba(255,255,255,.93);backdrop-filter:blur(8px);
+    border-radius:18px;padding:17px 22px;box-shadow:var(--shadow);
+    font-size:.88rem;color:var(--brown);max-width:248px;border:1px solid rgba(194,168,120,.16);
+  }
+  .hero-badge strong{font-family:'Fraunces',serif;font-weight:500;display:block;font-size:1.06rem;margin-bottom:3px;color:var(--ink);}
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:46px;}
+    .hero-visual .arch{aspect-ratio:4/4.4;}
+    .hero-frame{border-radius:300px 300px 38px 38px;}
+    .hero-badge{left:14px;bottom:18px;}
+    header{padding-top:124px;}
+  }
+
+  /* ---------- Services ---------- */
+  .services{background:var(--blush);}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px;margin-top:58px;}
+  .card{
+    background:#fff;border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+    border:1px solid rgba(194,168,120,.13);
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .card:hover{transform:translateY(-7px);box-shadow:var(--shadow);}
+  .card .arch{border-radius:160px 160px 0 0;box-shadow:none;height:218px;}
+  .card-body{padding:25px 23px 29px;}
+  .card-num{font-family:'Fraunces',serif;font-style:italic;font-size:.82rem;color:var(--gold-deep);letter-spacing:.08em;margin-bottom:8px;}
+  .card-body h3{font-size:1.26rem;margin-bottom:9px;}
+  .card-body p{font-size:.93rem;}
+
+  /* ---------- Comment ça marche ---------- */
+  .how{background:var(--blush-deep);}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:62px;}
+  .step{position:relative;padding-top:10px;}
+  .step-num{font-family:'Fraunces',serif;font-style:italic;font-size:2.5rem;color:var(--rose);line-height:1;margin-bottom:15px;}
+  .step h3{font-size:1.1rem;margin-bottom:9px;}
+  .step p{font-size:.91rem;}
+  .step::after{content:"";position:absolute;top:28px;right:-16px;width:20px;height:1.5px;background:linear-gradient(to right,var(--gold),transparent);}
+  .step:last-child::after{display:none;}
+  @media(max-width:980px){.steps{grid-template-columns:1fr 1fr;}.step::after{display:none;}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr;}}
+
+  /* ---------- Formules ---------- */
+  .packs{background:var(--blush);}
+  .pack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(244px,1fr));gap:26px;margin-top:58px;}
+  .pack{
+    background:#fff;border-radius:var(--radius);padding:40px 30px;
+    box-shadow:var(--shadow-sm);border:1px solid rgba(194,168,120,.14);
+    display:flex;flex-direction:column;position:relative;overflow:hidden;
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .pack::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--rose-soft);}
+  .pack:hover{transform:translateY(-7px);box-shadow:var(--shadow);}
+  .pack.featured{background:linear-gradient(172deg,#fff,var(--blush-deep));}
+  .pack.featured::before{background:linear-gradient(to right,var(--gold),var(--gold-deep));height:4px;}
+  .pack-tag{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:15px;}
+  .pack h3{font-size:1.48rem;margin-bottom:6px;}
+  .pack-cap{font-size:.88rem;color:var(--sand);font-weight:600;margin-bottom:20px;}
+  .pack ul{list-style:none;font-size:.92rem;display:grid;gap:10px;margin-bottom:28px;}
+  .pack ul li{display:flex;gap:11px;align-items:flex-start;}
+  .pack ul li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:9px;flex:none;}
+  .pack .btn{margin-top:auto;width:100%;font-size:.9rem;padding:13px 22px;}
+
+  /* ---------- Galerie ---------- */
+  .gallery{background:var(--blush-deep);}
+  .mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:18px;margin-top:58px;}
+  .tile{border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm);background:linear-gradient(160deg,var(--rose-soft),var(--beige));}
+  .tile.tall{grid-row:span 2;}
+  .tile.wide{grid-column:span 2;}
+  .tile.arched{border-radius:140px 140px 20px 20px;}
+  @media(max-width:760px){.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:170px;}}
+
+  /* ---------- À propos ---------- */
+  .about{background:var(--blush);}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:66px;align-items:center;}
+  .about .arch{aspect-ratio:4/5;}
+  .about-visual{position:relative;}
+  .about-frame{position:absolute;inset:-14px;border:1px solid rgba(194,168,120,.4);border-radius:300px 300px 38px 38px;pointer-events:none;}
+  .about-text p{margin-bottom:18px;font-size:1.03rem;}
+  .about-values{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px;}
+  .value-chip{background:#fff;border:1px solid var(--rose-soft);border-radius:999px;padding:9px 20px;font-size:.85rem;color:var(--ink);font-weight:500;}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:44px;}}
+
+  /* ---------- Contact ---------- */
+  .contact{background:linear-gradient(180deg,var(--blush-deep),var(--beige));}
+  .contact-box{
+    background:rgba(255,255,255,.78);backdrop-filter:blur(8px);
+    border-radius:36px;box-shadow:var(--shadow);border:1px solid rgba(194,168,120,.2);
+    padding:72px 56px;text-align:center;max-width:780px;margin:0 auto;
+  }
+  .contact-box h2{font-size:clamp(1.95rem,3.6vw,2.7rem);margin-bottom:16px;}
+  .contact-box .lead{max-width:540px;margin:0 auto 36px;font-size:1.05rem;}
+  .contact-details{margin-top:38px;padding-top:32px;border-top:1px solid rgba(194,168,120,.22);display:flex;justify-content:center;gap:40px;flex-wrap:wrap;font-size:.92rem;}
+  .contact-details strong{color:var(--ink);display:block;font-weight:600;font-family:'Fraunces',serif;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:5px;}
+  @media(max-width:600px){.contact-box{padding:52px 26px;}.contact-details{gap:26px;}}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:#E9DCD4;padding:60px 0 38px;}
+  .footer-sun{display:flex;justify-content:center;margin-bottom:26px;color:var(--gold);}
+  .footer-sun svg{width:34px;height:34px;}
+  .footer-top{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;margin-bottom:34px;}
+  footer .logo{align-items:center;}
+  footer .logo-name{color:#fff;}
+  footer .logo-sig{color:var(--gold);}
+  .footer-motto{font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;color:var(--rose-soft);}
+  .footer-mid{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;font-size:.92rem;margin-bottom:30px;}
+  .footer-mid a{color:#E2D2C9;transition:color .2s;}
+  .footer-mid a:hover{color:var(--gold);}
+  .footer-social{display:flex;justify-content:center;gap:16px;margin-bottom:30px;}
+  .footer-social a{width:42px;height:42px;border:1px solid rgba(233,220,212,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#E2D2C9;transition:.25s var(--ease);}
+  .footer-social a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+  .footer-social svg{width:18px;height:18px;}
+  .footer-note{text-align:center;color:rgba(233,220,212,.5);font-size:.8rem;border-top:1px solid rgba(233,220,212,.12);padding-top:26px;}
+
+  /* ---------- Focus / motion ---------- */
+  a:focus-visible,.btn:focus-visible,.nav-cta:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px;border-radius:6px;}
+
+  @keyframes rise{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:none;}}
+  html.js .hero-text > *{animation:rise .9s var(--ease) both;}
+  html.js .hero-text > *:nth-child(2){animation-delay:.08s;}
+  html.js .hero-text > *:nth-child(3){animation-delay:.16s;}
+  html.js .hero-text > *:nth-child(4){animation-delay:.24s;}
+  html.js .hero-text > *:nth-child(5){animation-delay:.32s;}
+  html.js .hero-visual{animation:rise 1s .18s var(--ease) both;}
+
+  html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  html.js .reveal.in{opacity:1;transform:none;}
+  html.js .stagger > *{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  html.js .stagger.in > *{opacity:1;transform:none;}
+  html.js .stagger.in > *:nth-child(1){transition-delay:.05s;}
+  html.js .stagger.in > *:nth-child(2){transition-delay:.13s;}
+  html.js .stagger.in > *:nth-child(3){transition-delay:.21s;}
+  html.js .stagger.in > *:nth-child(4){transition-delay:.29s;}
+  html.js .stagger.in > *:nth-child(5){transition-delay:.37s;}
+  html.js .stagger.in > *:nth-child(6){transition-delay:.45s;}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    html.js .hero-text > *,html.js .hero-visual{animation:none!important;}
+    html.js .reveal,html.js .stagger > *{opacity:1!important;transform:none!important;transition:none!important;}
+    .zoom:hover img{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Navigation ===== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-name">Sunset Event</span>
+      <span class="logo-sig">by Houda</span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Nos ambiances</a>
+      <a href="#how">Comment ça marche</a>
+      <a href="#formules">Formules</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#apropos">À propos</a>
+    </div>
+    <a href="https://wa.me/212679416772?text=Bonjour%20Sunset%20Event%2C%20je%20souhaite%20r%C3%A9server%20une%20installation%20en%20plein%20air.%20Mes%20d%C3%A9tails%20%3A%20date%2C%20lieu%20et%20nombre%20d%27invit%C3%A9s." target="_blank" rel="noopener" class="nav-cta">Réserver</a>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<header>
+  <div class="hero-bg"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">
+        <svg class="sun-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="7"/><line x1="20" y1="10" x2="20" y2="6"/><line x1="20" y1="34" x2="20" y2="30"/><line x1="30" y1="20" x2="34" y2="20"/><line x1="6" y1="20" x2="10" y2="20"/><line x1="27" y1="13" x2="30" y2="10"/><line x1="10" y1="30" x2="13" y2="27"/><line x1="27" y1="27" x2="30" y2="30"/><line x1="10" y1="10" x2="13" y2="13"/></svg>
+        L'exclusivité à ciel ouvert
+      </span>
+      <h1>Des moments dehors, <em>préparés avec douceur</em>.</h1>
+      <p class="hero-sub">Sunset Event crée des installations prêtes à vivre pour vos dîners à la plage, anniversaires en forêt, pique-niques en jardin et célébrations intimes en plein air. Vous choisissez le lieu et l’occasion — nous installons, vous profitez, nous récupérons tout.</p>
+      <div class="hero-ctas">
+        <a href="#services" class="btn btn-primary">Découvrir nos ambiances</a>
+        <a href="https://wa.me/212679416772?text=Bonjour%20Sunset%20Event%2C%20je%20souhaite%20r%C3%A9server%20une%20installation%20en%20plein%20air.%20Mes%20d%C3%A9tails%20%3A%20date%2C%20lieu%20et%20nombre%20d%27invit%C3%A9s." target="_blank" rel="noopener" class="btn btn-gold">Réserver une date</a>
+      </div>
+      <div class="hero-meta"><span>Sur réservation</span><span class="dot"></span><span>Casablanca &amp; environs</span></div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-frame"></div>
+      <div class="arch zoom">
+        <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1000&q=72" alt="Table dressée en plein air sous des guirlandes lumineuses au coucher du soleil">
+      </div>
+      <div class="hero-badge">
+        <strong>Installé. Vécu. Récupéré.</strong>
+        Vous n’avez rien à porter, rien à monter, rien à ranger.
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Services ===== -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">
+        <svg class="sun-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="7"/><line x1="20" y1="10" x2="20" y2="6"/><line x1="20" y1="34" x2="20" y2="30"/><line x1="30" y1="20" x2="34" y2="20"/><line x1="6" y1="20" x2="10" y2="20"/><line x1="27" y1="13" x2="30" y2="10"/><line x1="10" y1="30" x2="13" y2="27"/><line x1="27" y1="27" x2="30" y2="30"/><line x1="10" y1="10" x2="13" y2="13"/></svg>
+        Nos ambiances
+      </span>
+      <h2 class="section-title">Un décor pour <em>chaque moment</em></h2>
+      <p class="section-intro">Tables basses, assises au sol, coussins, tapis, lumières et décoration : chaque installation est pensée comme un petit salon en plein air, prêt à accueillir vos invités.</p>
+    </div>
+
+    <div class="cards stagger">
+      <div class="card">
+        <div class="arch zoom"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=72" alt="Plage au coucher du soleil pour un dîner les pieds dans le sable"></div>
+        <div class="card-body">
+          <div class="card-num">i — au bord de l’eau</div>
+          <h3>Dîners à la plage</h3>
+          <p>Une table basse face à la mer, des lanternes, des coussins dans le sable. Le coucher de soleil fait le reste.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="arch zoom"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=700&q=72" alt="Décor d’anniversaire en plein air avec ballons pastel"></div>
+        <div class="card-body">
+          <div class="card-num">ii — on célèbre</div>
+          <h3>Anniversaires</h3>
+          <p>Un coin fête doux et soigné, pour souffler ses bougies entourés de ceux qu’on aime, sans s’occuper de rien.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="arch zoom"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=72" alt="Lumière douce entre les arbres d’une forêt"></div>
+        <div class="card-body">
+          <div class="card-num">iii — au calme</div>
+          <h3>Forêt &amp; nature</h3>
+          <p>Tapis berbères, plaids et lumière tamisée sous les arbres, pour une parenthèse loin du bruit de la ville.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="arch zoom"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=72" alt="Longue table de brunch dressée dans un jardin verdoyant"></div>
+        <div class="card-body">
+          <div class="card-num">iv — chez vous</div>
+          <h3>Jardins privés</h3>
+          <p>Un brunch ou un dîner au jardin : longue table dressée, verdure, plusieurs places — chez vous, mais comme ailleurs.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="arch zoom"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=72" alt="Table intime dressée pour un dîner romantique"></div>
+        <div class="card-body">
+          <div class="card-num">v — rien que vous</div>
+          <h3>Moments spéciaux</h3>
+          <p>Dîner romantique, demande, surprise, retrouvailles : on prépare le décor en secret, vous offrez le moment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Comment ça marche ===== -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">
+        <svg class="sun-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="7"/><line x1="20" y1="10" x2="20" y2="6"/><line x1="20" y1="34" x2="20" y2="30"/><line x1="30" y1="20" x2="34" y2="20"/><line x1="6" y1="20" x2="10" y2="20"/><line x1="27" y1="13" x2="30" y2="10"/><line x1="10" y1="30" x2="13" y2="27"/><line x1="27" y1="27" x2="30" y2="30"/><line x1="10" y1="10" x2="13" y2="13"/></svg>
+        Comment ça marche
+      </span>
+      <h2 class="section-title">Vous profitez, <em>on s’occupe du reste</em></h2>
+      <p class="section-intro">De la première idée au dernier coussin rangé, tout est pris en charge. Voici le chemin, en cinq étapes simples.</p>
+    </div>
+
+    <div class="steps stagger">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Choisissez l’ambiance</h3>
+        <p>Plage, forêt, jardin, anniversaire ou tête-à-tête : dites-nous l’atmosphère dont vous rêvez.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Envoyez les détails</h3>
+        <p>La date, le lieu et le nombre d’invités. Un simple message WhatsApp suffit.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>On installe tout</h3>
+        <p>Notre équipe livre et met en place le décor complet avant votre arrivée.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3>Vivez le moment</h3>
+        <p>Vous arrivez, tout est prêt. Il ne reste qu’à savourer, photographier, célébrer.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <h3>On récupère tout</h3>
+        <p>Après l’événement, nous repassons tout démonter et ranger. Vous ne touchez à rien.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Formules ===== -->
+<section class="packs" id="formules">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">
+        <svg class="sun-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="7"/><line x1="20" y1="10" x2="20" y2="6"/><line x1="20" y1="34" x2="20" y2="30"/><line x1="30" y1="20" x2="34" y2="20"/><line x1="6" y1="20" x2="10" y2="20"/><line x1="27" y1="13" x2="30" y2="10"/><line x1="10" y1="30" x2="13" y2="27"/><line x1="27" y1="27" x2="30" y2="30"/><line x1="10" y1="10" x2="13" y2="13"/></svg>
+        Nos formules
+      </span>
+      <h2 class="section-title">Des installations <em>à votre mesure</em></h2>
+      <p class="section-intro">Chaque formule comprend la location du matériel, la livraison, l’installation complète et la récupération après l’événement.</p>
+    </div>
+
+    <div class="pack-grid stagger">
+      <div class="pack">
+        <div class="pack-tag">Intime</div>
+        <h3>Tête-à-tête</h3>
+        <div class="pack-cap">2 à 4 personnes</div>
+        <ul>
+          <li>Table basse &amp; assises au sol</li>
+          <li>Coussins, tapis et plaids</li>
+          <li>Lanternes &amp; lumière douce</li>
+          <li>Décoration de table soignée</li>
+        </ul>
+        <a href="https://wa.me/212679416772?text=Bonjour%20Sunset%20Event%2C%20je%20souhaite%20r%C3%A9server%20la%20formule%20T%C3%AAte-%C3%A0-t%C3%AAte%20%282%20%C3%A0%204%20personnes%29.%20Mes%20d%C3%A9tails%20%3A%20date%2C%20lieu%20et%20nombre%20d%27invit%C3%A9s." target="_blank" rel="noopener" class="btn btn-pack">Réserver sur WhatsApp</a>
+      </div>
+
+      <div class="pack featured">
+        <div class="pack-tag">La plus choisie</div>
+        <h3>Famille &amp; amis</h3>
+        <div class="pack-cap">5 à 8 personnes</div>
+        <ul>
+          <li>Grand espace lounge au sol</li>
+          <li>Tables, coussins &amp; tapis assortis</li>
+          <li>Guirlandes lumineuses</li>
+          <li>Décoration selon l’occasion</li>
+          <li>Matériel de service de base</li>
+        </ul>
+        <a href="https://wa.me/212679416772?text=Bonjour%20Sunset%20Event%2C%20je%20souhaite%20r%C3%A9server%20la%20formule%20Famille%20%26%20amis%20%285%20%C3%A0%208%20personnes%29.%20Mes%20d%C3%A9tails%20%3A%20date%2C%20lieu%20et%20nombre%20d%27invit%C3%A9s." target="_blank" rel="noopener" class="btn btn-pack">Réserver sur WhatsApp</a>
+      </div>
+
+      <div class="pack">
+        <div class="pack-tag">Fête</div>
+        <h3>Célébration</h3>
+        <div class="pack-cap">Anniversaires &amp; petits événements</div>
+        <ul>
+          <li>Décor de fête personnalisé</li>
+          <li>Coin gâteau &amp; photos</li>
+          <li>Assises pour tous les invités</li>
+          <li>Ambiance lumineuse complète</li>
+        </ul>
+        <a href="https://wa.me/212679416772?text=Bonjour%20Sunset%20Event%2C%20je%20souhaite%20r%C3%A9server%20la%20formule%20C%C3%A9l%C3%A9bration.%20Mes%20d%C3%A9tails%20%3A%20date%2C%20lieu%20et%20nombre%20d%27invit%C3%A9s." target="_blank" rel="noopener" class="btn btn-pack">Réserver sur WhatsApp</a>
+      </div>
+
+      <div class="pack">
+        <div class="pack-tag">Liberté</div>
+        <h3>Sur mesure</h3>
+        <div class="pack-cap">Demandes spéciales</div>
+        <ul>
+          <li>Thème &amp; palette personnalisés</li>
+          <li>Lieux atypiques étudiés</li>
+          <li>Surprises &amp; mises en scène</li>
+          <li>Accompagnement dédié</li>
+        </ul>
+        <a href="https://wa.me/212679416772?text=Bonjour%20Sunset%20Event%2C%20j%27aimerais%20discuter%20d%27une%20installation%20sur%20mesure%20pour%20une%20occasion%20sp%C3%A9ciale." target="_blank" rel="noopener" class="btn btn-pack">Parler de votre idée</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Galerie ===== -->
+<section class="gallery" id="galerie">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">
+        <svg class="sun-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="7"/><line x1="20" y1="10" x2="20" y2="6"/><line x1="20" y1="34" x2="20" y2="30"/><line x1="30" y1="20" x2="34" y2="20"/><line x1="6" y1="20" x2="10" y2="20"/><line x1="27" y1="13" x2="30" y2="10"/><line x1="10" y1="30" x2="13" y2="27"/><line x1="27" y1="27" x2="30" y2="30"/><line x1="10" y1="10" x2="13" y2="13"/></svg>
+        Galerie
+      </span>
+      <h2 class="section-title">Des ambiances qui <em>donnent envie de sortir</em></h2>
+      <p class="section-intro">Matières naturelles, lumière dorée, textiles chaleureux : un aperçu de l’atmosphère que nous installons pour vous.</p>
+    </div>
+
+    <div class="mosaic stagger">
+      <div class="tile tall arched zoom"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=72" alt="Table de réception dressée en extérieur"></div>
+      <div class="tile wide zoom"><img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1000&q=72" alt="Dîner sous les guirlandes lumineuses"></div>
+      <div class="tile zoom"><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=700&q=72" alt="Boissons fraîches servies en extérieur"></div>
+      <div class="tile zoom"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=72" alt="Lumière dorée du soir sur la campagne"></div>
+      <div class="tile wide zoom"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=72" alt="Plage paisible au soleil couchant"></div>
+      <div class="tile arched zoom"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=72" alt="Assiette dressée avec élégance"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== À propos ===== -->
+<section class="about" id="apropos">
+  <div class="wrap about-grid">
+    <div class="about-visual reveal">
+      <div class="about-frame"></div>
+      <div class="arch zoom">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=72" alt="Sentier lumineux en pleine nature">
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <span class="eyebrow">
+        <svg class="sun-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="7"/><line x1="20" y1="10" x2="20" y2="6"/><line x1="20" y1="34" x2="20" y2="30"/><line x1="30" y1="20" x2="34" y2="20"/><line x1="6" y1="20" x2="10" y2="20"/><line x1="27" y1="13" x2="30" y2="10"/><line x1="10" y1="30" x2="13" y2="27"/><line x1="27" y1="27" x2="30" y2="30"/><line x1="10" y1="10" x2="13" y2="13"/></svg>
+        À propos
+      </span>
+      <h2 class="section-title">L’art marocain de recevoir, <em>transporté dehors</em></h2>
+      <p>Sunset Event est née d’une idée simple : au Maroc, les plus beaux moments se vivent souvent dehors — sur le sable, sous les arbres, dans un jardin au crépuscule. Mais organiser ces moments demande du temps, du matériel et beaucoup d’allers-retours.</p>
+      <p>Houda a donc réuni tout ce qu’il faut : tables, assises au sol, coussins, tapis tissés, lanternes et décoration. Des matières naturelles, des textiles chaleureux, un sens du détail hérité de l’art de recevoir marocain — et une équipe qui installe et récupère tout, pour que vous n’ayez qu’une chose à faire : être présents.</p>
+      <div class="about-values">
+        <span class="value-chip">Matières naturelles</span>
+        <span class="value-chip">Esprit familial</span>
+        <span class="value-chip">Décors photogéniques</span>
+        <span class="value-chip">Zéro logistique pour vous</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <span class="eyebrow">
+        <svg class="sun-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="7"/><line x1="20" y1="10" x2="20" y2="6"/><line x1="20" y1="34" x2="20" y2="30"/><line x1="30" y1="20" x2="34" y2="20"/><line x1="6" y1="20" x2="10" y2="20"/><line x1="27" y1="13" x2="30" y2="10"/><line x1="10" y1="30" x2="13" y2="27"/><line x1="27" y1="27" x2="30" y2="30"/><line x1="10" y1="10" x2="13" y2="13"/></svg>
+        Réservation
+      </span>
+      <h2>Votre prochain beau moment <em>commence par un message</em></h2>
+      <p class="lead">Envoyez-nous la date, le lieu et le nombre d’invités : nous revenons vers vous avec une proposition d’ambiance et un devis, sans engagement.</p>
+      <a href="https://wa.me/212679416772?text=Bonjour%20Sunset%20Event%2C%20je%20souhaite%20r%C3%A9server%20une%20installation%20en%20plein%20air.%20Mes%20d%C3%A9tails%20%3A%20date%2C%20lieu%20et%20nombre%20d%27invit%C3%A9s." target="_blank" rel="noopener" class="btn btn-wa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98.99-3.63-.23-.37a9.77 9.77 0 0 1-1.5-5.23c0-5.41 4.4-9.81 9.82-9.81a9.75 9.75 0 0 1 6.94 2.88 9.75 9.75 0 0 1 2.87 6.94c0 5.42-4.4 9.82-9.8 9.82zm8.34-18.15A11.7 11.7 0 0 0 12.05.2C5.55.2.26 5.49.26 11.99c0 2.08.54 4.1 1.57 5.89L.16 23.8l6.07-1.59a11.77 11.77 0 0 0 5.81 1.48h.01c6.5 0 11.79-5.29 11.79-11.79 0-3.15-1.23-6.11-3.45-8.34z"/></svg>
+        Réserver sur WhatsApp
+      </a>
+      <div class="contact-details">
+        <span><strong>WhatsApp</strong>+212 679 416 772</span>
+        <span><strong>Zone</strong>Casablanca &amp; environs</span>
+        <span><strong>Sur</strong>Réservation uniquement</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-sun">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="7"/><line x1="20" y1="10" x2="20" y2="6"/><line x1="20" y1="34" x2="20" y2="30"/><line x1="30" y1="20" x2="34" y2="20"/><line x1="6" y1="20" x2="10" y2="20"/><line x1="27" y1="13" x2="30" y2="10"/><line x1="10" y1="30" x2="13" y2="27"/><line x1="27" y1="27" x2="30" y2="30"/><line x1="10" y1="10" x2="13" y2="13"/></svg>
+    </div>
+    <div class="footer-top">
+      <a href="#" class="logo">
+        <span class="logo-name">Sunset Event</span>
+        <span class="logo-sig">by Houda</span>
+      </a>
+      <p class="footer-motto">L’exclusivité à ciel ouvert</p>
+    </div>
+    <div class="footer-mid">
+      <a href="#services">Nos ambiances</a>
+      <a href="#formules">Formules</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#apropos">À propos</a>
+      <a href="https://wa.me/212679416772?text=Bonjour%20Sunset%20Event%2C%20je%20souhaite%20r%C3%A9server%20une%20installation%20en%20plein%20air.%20Mes%20d%C3%A9tails%20%3A%20date%2C%20lieu%20et%20nombre%20d%27invit%C3%A9s." target="_blank" rel="noopener">Réserver</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://wa.me/212679416772" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98.99-3.63-.23-.37a9.77 9.77 0 0 1-1.5-5.23c0-5.41 4.4-9.81 9.82-9.81a9.75 9.75 0 0 1 6.94 2.88 9.75 9.75 0 0 1 2.87 6.94c0 5.42-4.4 9.82-9.8 9.82zm8.34-18.15A11.7 11.7 0 0 0 12.05.2C5.55.2.26 5.49.26 11.99c0 2.08.54 4.1 1.57 5.89L.16 23.8l6.07-1.59a11.77 11.77 0 0 0 5.81 1.48h.01c6.5 0 11.79-5.29 11.79-11.79 0-3.15-1.23-6.11-3.45-8.34z"/></svg>
+      </a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+    <div class="footer-note">© 2026 Sunset Event by Houda — Installations extérieures prêtes à vivre, au Maroc.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var nav=document.querySelector('nav');
+  function onScroll(){ if(window.scrollY>24){nav.classList.add('scrolled');}else{nav.classList.remove('scrolled');} }
+  onScroll();
+  window.addEventListener('scroll',onScroll,{passive:true});
+
+  var items=document.querySelectorAll('.reveal, .stagger');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !('IntersectionObserver' in window)){
+    items.forEach(function(el){el.classList.add('in');});
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  items.forEach(function(el){io.observe(el);});
+})();
+</script>
+
+</body>
+</html>
